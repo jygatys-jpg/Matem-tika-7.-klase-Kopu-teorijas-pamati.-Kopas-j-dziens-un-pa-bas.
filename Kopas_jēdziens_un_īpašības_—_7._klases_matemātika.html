@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="riso">
+  <title>Kopas jēdziens un īpašības — 7. klases matemātika</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Riso style tokens */
+      /* Page and surfaces */
+      --background: #f7f3ea;               /* warm uncoated paper */
+      --surface-container-low: #ffffff;    /* bright white stock, for cards */
+      --surface-container: #efe8d8;        /* darker paper, for a recessed panel */
+      --surface-container-high: #fff8b3;   /* pale yellow stock, the alternate card */
+
+      /* Ink */
+      --on-surface: #1d2a5a;               /* navy drum: all body text */
+      --on-surface-variant: #3d4775;       /* lighter navy: captions, secondary text */
+
+      /* Rules */
+      --outline: #1d2a5a;                  /* navy: 2px block borders and rules */
+      --outline-variant: #c3c6d9;          /* pale navy: hairline dividers, never text */
+
+      /* Accents */
+      --primary: #006aa8;                  /* riso blue: headlines, links, fills */
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;        /* yellow flood: highlights, secondary button */
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;                /* fluoro pink: fills, offsets, misregistration; never text */
+      --tertiary: #d00074;                 /* magenta: kickers, deltas, small emphasis text */
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #0078bf;                   /* pure riso blue */
+      --data-2: #d00074;                   /* magenta */
+      --data-3: #1d2a5a;                   /* navy */
+      --data-4: #d9531e;                   /* riso orange */
+      --data-context: #b4b8cc;             /* context series and gridlines */
+
+      /* Fonts */
+      --font-headline: 'Archivo', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --offset-navy: 4px 4px 0 var(--outline);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* 3. Shared tokens */
+      --positive: #0f766e;
+      --on-positive: #ffffff;
+      --positive-surface: #dff4ef;
+      --warning: #9a5b00;
+      --error-surface: #fdeaea;
+      --focus: var(--primary);
+      --ink-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+
+      /* Type scale — Narrative */
+      --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.45rem);
+      --subhead-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.03;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      margin: 0;
+    }
+
+    h1.misregister {
+      font-size: var(--display-size);
+    }
+
+    h2.misregister {
+      font-size: var(--headline-size);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .prose-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-width: 65ch;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      width: fit-content;
+    }
+
+    .stamp-alt {
+      background: var(--on-surface);
+      color: var(--surface-container-low);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mono-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .flood-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.1em 0.35em;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      box-decoration-break: clone;
+    }
+
+    .math-code {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.94em;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: 0.12em 0.42em;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      white-space: nowrap;
+    }
+
+    .math-sym {
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .magenta-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    /* Ink blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+    }
+
+    .ink-block.offset-blue {
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block.yellow-stock {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block.recessed {
+      background: var(--surface-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    /* Section structure */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--ink-rule);
+    }
+
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+    }
+
+    .lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      color: var(--on-surface);
+      max-width: 60ch;
+      line-height: 1.55;
+    }
+
+    /* Key concept row */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .key-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .key-tile:nth-child(even) {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .key-figure-val {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      color: var(--on-surface);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Two-column asymmetric splits */
+    .split-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-asym-rev {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+    .btn-secondary:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm-pink);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--secondary);
+    }
+    .btn-ghost.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive 1: Set Builder */
+    .lab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 210px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      box-shadow: var(--offset-sm);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .chip-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .elem-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .elem-chip:hover {
+      transform: translateY(-1px);
+    }
+
+    .elem-chip.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .elem-chip.duplicate-flash {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .set-readout {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .set-formula {
+      font-family: var(--font-label);
+      font-size: clamp(1rem, 0.92rem + 0.4vw, 1.25rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      word-break: break-word;
+    }
+
+    .status-note {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      min-height: 1.5em;
+    }
+
+    .status-note.is-warning {
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .status-note.is-ok {
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .status-note.is-err {
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    /* Interactive 2: Classification Cards */
+    .classifier-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .classifier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .class-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .class-card:nth-child(even) {
+      box-shadow: var(--offset-blue);
+    }
+
+    .class-card.is-correct {
+      background: var(--positive-surface);
+    }
+
+    .class-card.is-wrong {
+      background: var(--error-surface);
+    }
+
+    .class-choice-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-pill:hover {
+      background: var(--surface-container-high);
+    }
+
+    .choice-pill.picked-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .choice-pill.picked-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Interactive 3 & 4: SVG Venn Diagrams */
+    .venn-frame {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .venn-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 260px;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    .venn-node {
+      cursor: pointer;
+    }
+
+    .venn-node circle,
+    .venn-node rect {
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+
+    .venn-node:hover circle,
+    .venn-node:hover rect {
+      stroke-width: 3;
+    }
+
+    .overprint-shape {
+      mix-blend-mode: multiply;
+    }
+
+    /* Quiz section */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-card:nth-child(even) {
+      box-shadow: var(--offset-blue);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background: var(--surface-container-high);
+    }
+
+    .quiz-opt.is-selected-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .quiz-opt.is-selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-md);
+    }
+
+    table.riso-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.riso-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-rule);
+      color: var(--on-surface);
+    }
+
+    table.riso-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    table.riso-table tr.highlight-row td {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    table.riso-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .footer-note {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @container (max-width: 360px) {
+      .class-choice-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .split-asym,
+      .split-asym-rev {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .ink-block,
+      .class-card,
+      .quiz-card,
+      .venn-frame {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO / OPENING -->
+    <header class="hero-header">
+      <div class="kicker-row">
+        <span class="stamp">Matemātika · 7. klase</span>
+        <span class="mono-meta">Skola2030 · Kopu teorijas pamati</span>
+      </div>
+      <h1 class="misregister">Kopas jēdziens un īpašības</h1>
+      <p class="lede">
+        Matemātikā <strong>kopa</strong> ir pamatjēdziens, ko nedefinē — tā apzīmē vienotu kopumu no atsevišķiem, dažādiem objektiem jeb <strong>kopas elementiem</strong>. Izpēti, kā kopas uzdod, kā tās iedala pēc elementu skaita un ko nozīmē zīmes <span class="math-code">∈</span>, <span class="math-code">∉</span>, <span class="math-code">⊂</span> un <span class="math-code">∅</span>.
+      </p>
+
+      <div class="card-grid-3">
+        <article class="ink-block key-tile">
+          <span class="mono-meta">01 · Pieraksts</span>
+          <div class="key-figure-val">{a; b; c}</div>
+          <p>Kopas apzīmē ar lielajiem burtiem (<span class="math-code">A, B, C</span>), elementus — figūriekavās.</p>
+          <span class="magenta-note">Elementi neatkārtojas</span>
+        </article>
+        <article class="ink-block key-tile">
+          <span class="mono-meta">02 · Piederība</span>
+          <div class="key-figure-val">a ∈ B</div>
+          <p>Simbols <span class="math-code">∈</span> parāda, ka elements atrodas kopā, bet <span class="math-code">∉</span> — ka neatrodas.</p>
+          <span class="magenta-note">Iekšpusē vai ārpusē</span>
+        </article>
+        <article class="ink-block key-tile">
+          <span class="mono-meta">03 · Apakškopa</span>
+          <div class="key-figure-val">B ⊂ A</div>
+          <p>Ja katrs kopas <span class="math-code">B</span> elements ir arī kopas <span class="math-code">A</span> elements.</p>
+          <span class="magenta-note">Daļa no lielākas kopas</span>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 1: DEFINING SETS & NO DUPLICATES -->
+    <section class="section-block reveal" aria-labelledby="sec1-title">
+      <div class="kicker-row">
+        <span class="stamp">1. nodaļa</span>
+        <span class="mono-meta">Uzdodam kopu · Unikalitātes likums</span>
+      </div>
+      <h2 class="misregister" id="sec1-title">Kopu uzdod, uzskaitot elementus vai nosaucot kopīgo īpašību</h2>
+
+      <div class="split-asym">
+        <div class="prose-stack">
+          <p>
+            Kopu uzskata par uzdotu jeb definētu divos veidos:
+          </p>
+          <p>
+            <strong>1. Uzskaitot visus tās elementus</strong> figūriekavās, piemēram, <span class="math-code">B = {a; b; c}</span> vai <span class="math-code">A = {suns, stirna, vilks, lapsa, cauna}</span>.
+          </p>
+          <p>
+            <strong>2. Norādot elementus apvienojošu īpašību</strong> — piemēram, naturālo skaitļu kopa, grāmatu kopa bibliotēkā, nevienādības <span class="math-code">2x &lt; 4</span> atrisinājumu kopa vai aprakstošais pieraksts:
+          </p>
+          <div class="ink-block recessed">
+            <p><span class="math-code">F = {y | y ir pirmskaitlis}</span></p>
+            <p style="margin-top: var(--space-xs);"><span class="math-code">G = {x | x ir 10. klases skolnieks}</span></p>
+          </div>
+          <p>
+            Svarīgs pamatlikums: <span class="flood-highlight">jebkurā kopā visi elementi ir dažādi jeb nevienā kopā elementi neatkārtojas.</span> Ja vienu un to pašu objektu nosauc divreiz, kopā tas tāpat ir tikai vienu reizi.
+          </p>
+        </div>
+
+        <!-- Interactive 1: Set Builder & Deduplicator -->
+        <div class="ink-block offset-blue lab-panel" aria-live="polite">
+          <div class="kicker-row">
+            <span class="stamp stamp-alt">Laboratorija 1</span>
+            <span class="mono-meta">Pārbaudi elementu neatkārtošanos</span>
+          </div>
+          <h3>Saliec kopu <span class="math-code">K</span> bez atkārtojumiem</h3>
+          <p>
+            Izvēlies gatavu piemēru vai pievieno savu elementu. Pamēģini ierakstīt jau esošu elementu — redzēsi, kā kopa to automātiski nepieņem atkārtoti.
+          </p>
+
+          <div class="btn-row" role="group" aria-label="Gatavie piemēri">
+            <button type="button" class="btn btn-ghost is-active" id="preset-letters" onclick="loadBuilderPreset('letters')">Vārds «MATEMĀTIKA»</button>
+            <button type="button" class="btn btn-ghost" id="preset-primes" onclick="loadBuilderPreset('primes')">Pirmskaitļi &lt; 10</button>
+            <button type="button" class="btn btn-ghost" id="preset-animals" onclick="loadBuilderPreset('animals')">Meža dzīvnieki</button>
+          </div>
+
+          <div class="input-row">
+            <div class="field-group">
+              <label class="field-label" for="builder-input">Pievienot elementu kopai K</label>
+              <input class="text-input" id="builder-input" type="text" maxlength="20" placeholder="Piem., m vai 11" onkeydown="handleBuilderKey(event)">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="addBuilderElement()">Pievienot kopai</button>
+            <button type="button" class="btn btn-secondary" onclick="clearBuilder()">Notīrīt</button>
+          </div>
+
+          <div id="builder-chips" class="chip-pool" aria-label="Kopas K elementi"></div>
+
+          <div class="set-readout">
+            <span class="mono-meta" id="builder-mode-label">Uzskaitījuma pieraksts</span>
+            <div class="set-formula" id="builder-output">K = {m; a; t; e; ā; i; k}</div>
+            <div class="status-note" id="builder-feedback">Kopā ir 7 unikāli elementi (no 10 burtiem atkārtotie atmesti).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CLASSIFICATION BY ELEMENT COUNT -->
+    <section class="section-block reveal" aria-labelledby="sec2-title">
+      <div class="kicker-row">
+        <span class="stamp">2. nodaļa</span>
+        <span class="mono-meta">Elementu skaits · Galīga · Bezgalīga · ∅</span>
+      </div>
+      <h2 class="misregister" id="sec2-title">Pēc elementu skaita kopa ir galīga, bezgalīga vai tukša (∅)</h2>
+
+      <div class="card-grid-3">
+        <article class="ink-block">
+          <span class="mono-meta">1. veids</span>
+          <h3>Galīga kopa</h3>
+          <p style="margin-top: var(--space-sm);">
+            Kopa, kas satur galīgu skaitu elementu — tos principā var saskaitīt.
+          </p>
+          <p class="magenta-note" style="margin-top: var(--space-sm);">
+            Piem.: Latvijas pilsētu kopa, ģimenes locekļu kopa.
+          </p>
+        </article>
+        <article class="ink-block yellow-stock">
+          <span class="mono-meta">2. veids</span>
+          <h3>Bezgalīga kopa</h3>
+          <p style="margin-top: var(--space-sm);">
+            Kopa, kas satur bezgalīgi daudz elementu — uzskaitījumu nevar pabeigt.
+          </p>
+          <p class="magenta-note" style="margin-top: var(--space-sm);">
+            Piem.: naturālo skaitļu kopa, skaitļa 3 dalāmo kopa.
+          </p>
+        </article>
+        <article class="ink-block">
+          <span class="mono-meta">3. veids · Apzīmē ar ∅</span>
+          <h3>Tukša kopa</h3>
+          <p style="margin-top: var(--space-sm);">
+            Kopa, kas nesatur nevienu elementu. To apzīmē ar simbolu <span class="math-code">∅</span>.
+          </p>
+          <p class="magenta-note" style="margin-top: var(--space-sm);">
+            Piem.: Rīgas Zoodārzā dzīvojošo vaļu kopa; nevienādības x &lt; 0 pozitīvo atrisinājumu kopa.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive 2: Classifier -->
+      <div class="ink-block recessed" style="margin-top: var(--space-sm);">
+        <div class="classifier-header">
+          <div>
+            <div class="kicker-row">
+              <span class="stamp stamp-alt">Uzdevums 2</span>
+              <span class="mono-meta" id="classifier-score">Atbildēts pareizi: 0 / 6</span>
+            </div>
+            <h3 style="margin-top: var(--space-xs);">Sašķiro kopas pēc elementu skaita</h3>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="resetClassifier()">Sākt no jauna</button>
+        </div>
+
+        <div class="classifier-grid" id="classifier-grid" style="margin-top: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: NOTATION & BELONGING (∈, ∉) -->
+    <section class="section-block reveal" aria-labelledby="sec3-title">
+      <div class="kicker-row">
+        <span class="stamp">3. nodaļa</span>
+        <span class="mono-meta">Eilera–Venna ovāls · Piederības zīmes ∈ un ∉</span>
+      </div>
+      <h2 class="misregister" id="sec3-title">Lielie burti kopām, mazie burti elementiem — un ovāls, kas tos šķir</h2>
+
+      <div class="split-asym-rev">
+        <!-- Interactive 3: Euler-Venn Blue Oval (recreated from source diagram) -->
+        <div class="venn-frame">
+          <div class="classifier-header">
+            <div>
+              <span class="stamp stamp-alt">Interaktīvā diagramma 3</span>
+              <h3 style="margin-top: var(--space-xs);">Spied uz elementa, lai pārvietotu to ovālā <span class="math-code">B</span></h3>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="resetVennMembership()">Atjaunot</button>
+          </div>
+
+          <svg id="venn-membership-svg" class="venn-svg" viewBox="0 0 520 300" role="img" aria-label="Interaktīva kopas B diagramma ar elementiem ovāla iekšpusē un ārpusē">
+            <!-- Outer universe box -->
+            <rect x="12" y="12" width="496" height="276" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="6 4"></rect>
+            <text x="26" y="34" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="var(--on-surface-variant)">ĀRPUS KOPAS B (∉ B)</text>
+
+            <!-- Blue oval B from source -->
+            <ellipse cx="220" cy="155" rx="145" ry="105" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="4"></ellipse>
+            <text x="108" y="84" font-family="Archivo, sans-serif" font-size="22" font-weight="900" fill="var(--primary)">B</text>
+
+            <!-- Interactive element nodes rendered by JS -->
+            <g id="venn-membership-nodes"></g>
+          </svg>
+
+          <div class="set-readout" aria-live="polite">
+            <span class="mono-meta">Aktuālais pieraksts un piederība</span>
+            <div class="set-formula" id="venn-set-string">B = {a; b; c}</div>
+            <div class="status-note" id="venn-membership-summary"></div>
+          </div>
+        </div>
+
+        <div class="prose-stack">
+          <p>
+            Kopas apzīmē ar latīņu alfabēta lielajiem burtiem: <span class="math-code">A, B, C, D, …</span>
+          </p>
+          <p>
+            Kopas elementus, ja tie nav konkrēti skaitļi, parasti apzīmē ar mazajiem burtiem, un kopas pierakstam izmanto figūriekavas: <span class="math-code">B = {a; b; c}</span>.
+          </p>
+          <p>
+            Diagrammā ar zilo krāsu apvilktais ovāls attēlo kopu <span class="math-code">B</span>:
+          </p>
+          <div class="ink-block">
+            <p>
+              <strong>Pieder (<span class="math-sym">∈</span>):</strong> Elements <span class="math-code">a</span> atrodas zilā ovāla iekšpusē, tātad tas ir kopas <span class="math-code">B</span> elements. Raksta <span class="math-code">a ∈ B</span> un lasa: <em>«a pieder kopai B»</em>.
+            </p>
+            <p style="margin-top: var(--space-sm);">
+              <strong>Nepieder (<span class="math-sym">∉</span>):</strong> Elements <span class="math-code">k</span> neatrodas ovāla iekšpusē. Raksta <span class="math-code">k ∉ B</span> un lasa: <em>«k nepieder kopai B»</em>.
+            </p>
+          </div>
+          <p class="mono-meta">
+            Padoms: pārslēdz elementus kreisajā pusē un vēro, kā mainās zīmes ∈ un ∉!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SUBSETS (⊂) WITH RISO OVERPRINT -->
+    <section class="section-block reveal" aria-labelledby="sec4-title">
+      <div class="kicker-row">
+        <span class="stamp">4. nodaļa</span>
+        <span class="mono-meta">Apakškopa · Simbols ⊂ · Riso virsdruka</span>
+      </div>
+      <h2 class="misregister" id="sec4-title">Kad katrs mazākās kopas elements pieder arī lielākajai: B ⊂ A</h2>
+
+      <div class="split-asym">
+        <div class="prose-stack">
+          <p>
+            Ja kopas <span class="math-code">B</span> <strong>katrs</strong> elements ir arī kopas <span class="math-code">A</span> elements, tad kopu <span class="math-code">B</span> sauc par kopas <span class="math-code">A</span> <strong>apakškopu</strong> un pieraksta <span class="math-code">B ⊂ A</span>.
+          </p>
+          <p>
+            Piemērs no mācību materiāla:
+          </p>
+          <div class="ink-block yellow-stock">
+            <p><span class="math-code">A = {suns, stirna, vilks, lapsa, cauna}</span></p>
+            <p style="margin-top: var(--space-xs);"><span class="math-code">B = {suns, stirna}</span></p>
+            <p style="margin-top: var(--space-sm);">Tā kā gan suns, gan stirna pieder arī kopai <span class="math-code">A</span>, tad <span class="flood-highlight">B ⊂ A</span>.</p>
+          </div>
+          <p>
+            Pietiek pievienot kopai <span class="math-code">B</span> kaut vienu elementu, kura nav kopā <span class="math-code">A</span> (piemēram, <em>kaķis</em>), un <span class="math-code">B</span> vairs nav kopas <span class="math-code">A</span> apakškopa (<span class="math-code">B ⊄ A</span>).
+          </p>
+        </div>
+
+        <!-- Interactive 4: Overprint Subset Tester -->
+        <div class="venn-frame offset-pink">
+          <div class="kicker-row">
+            <span class="stamp stamp-alt">Apakškopas pārbaude 4</span>
+            <span class="mono-meta">Ieslēdz vai izslēdz kopas B elementus</span>
+          </div>
+          <h3>Izveido kopu <span class="math-code">B</span> un pārbaudi, vai <span class="math-code">B ⊂ A</span></h3>
+
+          <div class="chip-pool" id="subset-controls" role="group" aria-label="Dzīvnieki kopai B"></div>
+
+          <svg id="subset-svg" class="venn-svg" viewBox="0 0 520 270" role="img" aria-label="Kopas A un kopas B savstarpējais novietojums">
+            <!-- Set A (Riso blue overprint) -->
+            <rect x="24" y="24" width="320" height="222" rx="110" fill="var(--data-1)" fill-opacity="0.16" stroke="var(--primary)" stroke-width="3" class="overprint-shape"></rect>
+            <text x="48" y="54" font-family="Archivo, sans-serif" font-size="20" font-weight="900" fill="var(--primary)">A</text>
+
+            <!-- Set B (Riso magenta overprint, dynamically positioned/sized by JS) -->
+            <ellipse id="subset-b-ellipse" cx="155" cy="145" rx="95" ry="70" fill="var(--data-2)" fill-opacity="0.20" stroke="var(--tertiary)" stroke-width="3" class="overprint-shape"></ellipse>
+            <text id="subset-b-label" x="85" y="102" font-family="Archivo, sans-serif" font-size="20" font-weight="900" fill="var(--tertiary)">B</text>
+
+            <g id="subset-nodes"></g>
+          </svg>
+
+          <div class="set-readout" aria-live="polite">
+            <div class="set-formula" id="subset-verdict">B ⊂ A (B ir kopas A apakškopa)</div>
+            <div class="status-note" id="subset-reason">Visi kopas B elementi {suns, stirna} atrodas arī kopā A.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MASTERY QUIZ -->
+    <section class="section-block reveal" aria-labelledby="sec5-title">
+      <div class="kicker-row">
+        <span class="stamp">5. nodaļa</span>
+        <span class="mono-meta" id="quiz-progress">Pašpārbaude · 0 / 5 atbildēti pareizi</span>
+      </div>
+      <div class="classifier-header">
+        <h2 class="misregister" id="sec5-title">Pārbaudi izpratni: 5 ātri uzdevumi</h2>
+        <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">Notīrīt atbildes</button>
+      </div>
+
+      <div class="quiz-list" id="quiz-list"></div>
+    </section>
+
+    <!-- SUMMARY TABLE -->
+    <section class="section-block reveal" aria-labelledby="sec6-title">
+      <div class="kicker-row">
+        <span class="stamp">Atgādinājums</span>
+        <span class="mono-meta">Galvenie simboli vienuviet</span>
+      </div>
+      <h2 class="misregister" id="sec6-title">Kopu matemātiskie pieraksti</h2>
+
+      <div class="table-wrap">
+        <table class="riso-table">
+          <thead>
+            <tr>
+              <th>Simbols</th>
+              <th>Nosaukums</th>
+              <th>Kā lasa piemēru</th>
+              <th>Piemērs no mācību tēmas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="math-code">{ ; }</span></td>
+              <td>Figūriekavas</td>
+              <td>«Kopa B satur elementus a, b, c»</td>
+              <td><span class="math-code">B = {a; b; c}</span></td>
+            </tr>
+            <tr>
+              <td><span class="math-code">∈</span></td>
+              <td>Pieder</td>
+              <td>«Elements a pieder kopai B»</td>
+              <td><span class="math-code">a ∈ B</span></td>
+            </tr>
+            <tr>
+              <td><span class="math-code">∉</span></td>
+              <td>Nepieder</td>
+              <td>«Elements k nepieder kopai B»</td>
+              <td><span class="math-code">k ∉ B</span></td>
+            </tr>
+            <tr class="highlight-row">
+              <td><span class="math-code">⊂</span></td>
+              <td>Apakškopa</td>
+              <td>«Kopa B ir kopas A apakškopa»</td>
+              <td><span class="math-code">{suns, stirna} ⊂ {suns, stirna, vilks, lapsa, cauna}</span></td>
+            </tr>
+            <tr>
+              <td><span class="math-code">∅</span></td>
+              <td>Tukša kopa</td>
+              <td>«Kopa nesatur nevienu elementu»</td>
+              <td>Nevienādības <span class="math-code">x &lt; 0</span> pozitīvo atrisinājumu kopa</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="footer-note">
+        <span>Avots: Mācību materiāls matemātikā 7. klasei (Skola2030) — «1. Kopas jēdziens, īpašības».</span>
+        <span class="mono-meta">Interaktīvs mācību materiāls · LV</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // STATE & DATA (Template literals used for all strings)
+    // =========================================================
+    const BUILDER_PRESETS = {
+      letters: {
+        label: `Uzskaitījuma pieraksts (vārda «MATEMĀTIKA» burti)`,
+        items: [`m`, `a`, `t`, `e`, `ā`, `i`, `k`],
+        note: `No 10 burtiem atkārtotie (m, a, t) netiek dublēti — paliek 7 unikāli elementi.`
+      },
+      primes: {
+        label: `Īpašības apraksts: {y | y ir pirmskaitlis un y < 10}`,
+        items: [`2`, `3`, `5`, `7`],
+        note: `Šo kopu var uzdot gan uzskaitot {2; 3; 5; 7}, gan ar kopīgo īpašību.`
+      },
+      animals: {
+        label: `Uzskaitījuma pieraksts (piemērs no tēmas)`,
+        items: [`suns`, `stirna`, `vilks`, `lapsa`, `cauna`],
+        note: `Katra dzīvnieka nosaukums kopā parādās tikai vienu reizi.`
+      }
+    };
+
+    const CLASSIFIER_ITEMS = [
+      {
+        id: `c1`,
+        title: `Latvijas pilsētu kopa`,
+        answer: `galiga`,
+        explain: `Latvijā ir konkrēts, saskaitāms skaits pilsētu — tātad kopa ir galīga.`
+      },
+      {
+        id: `c2`,
+        title: `Skaitļa 3 dalāmo kopa`,
+        answer: `bezgaliga`,
+        explain: `Skaitļi 3, 6, 9, 12, … turpinās bez gala, tāpēc elementu ir bezgalīgi daudz.`
+      },
+      {
+        id: `c3`,
+        title: `Rīgas Zoodārzā dzīvojošo vaļu kopa`,
+        answer: `tuksa`,
+        explain: `Rīgas Zoodārzā nedzīvo neviens valis — šī kopa nesatur nevienu elementu (∅).`
+      },
+      {
+        id: `c4`,
+        title: `Nevienādības x < 0 pozitīvo atrisinājumu kopa`,
+        answer: `tuksa`,
+        explain: `Nevienādībai x < 0 nav neviena pozitīva atrisinājuma, tāpēc kopa ir tukša (∅).`
+      },
+      {
+        id: `c5`,
+        title: `Naturālo skaitļu kopa`,
+        answer: `bezgaliga`,
+        explain: `Nav lielākā naturālā skaitļa — sarakstu 1, 2, 3, 4, … nevar pabeigt.`
+      },
+      {
+        id: `c6`,
+        title: `Nevienādības 2x < 4 naturālo atrisinājumu kopa`,
+        answer: `galiga`,
+        explain: `Dalot ar 2, iegūst x < 2; vienīgais naturālais atrisinājums ir {1} — viens elements.`
+      }
+    ];
+
+    const VENN_INITIAL = [
+      { id: `a`, label: `a`, inB: true, inX: 148, inY: 132, outX: 416, outY: 88 },
+      { id: `b`, label: `b`, inB: true, inX: 222, inY: 185, outX: 416, outY: 142 },
+      { id: `c`, label: `c`, inB: true, inX: 288, inY: 122, outX: 416, outY: 196 },
+      { id: `k`, label: `k`, inB: false, inX: 162, inY: 208, outX: 448, outY: 112 },
+      { id: `m`, label: `m`, inB: false, inX: 284, inY: 196, outX: 448, outY: 238 }
+    ];
+
+    const SUBSET_CANDIDATES = [
+      { id: `suns`, label: `suns`, inA: true, ax: 115, ay: 125 },
+      { id: `stirna`, label: `stirna`, inA: true, ax: 188, ay: 168 },
+      { id: `vilks`, label: `vilks`, inA: true, ax: 245, ay: 96 },
+      { id: `lapsa`, label: `lapsa`, inA: true, ax: 278, ay: 160 },
+      { id: `cauna`, label: `cauna`, inA: true, ax: 120, ay: 195 },
+      { id: `kakis`, label: `kaķis`, inA: false, ax: 432, ay: 122 },
+      { id: `lusis`, label: `lūsis`, inA: false, ax: 432, ay: 185 }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `1. Kurš pieraksts pareizi attēlo vārda «MĀMĀ» burtu kopu bez atkārtojumiem?`,
+        options: [
+          { key: `a`, text: `A = {m; ā; m; ā}` },
+          { key: `b`, text: `A = {m; ā}` },
+          { key: `c`, text: `A = (m; ā)` }
+        ],
+        correct: `b`,
+        explain: `Kopā elementi neatkārtojas, un pierakstam izmanto figūriekavas: A = {m; ā}.`
+      },
+      {
+        id: `q2`,
+        prompt: `2. Dota kopa B = {a; b; c}. Kurš pieraksts ir patiess?`,
+        options: [
+          { key: `a`, text: `k ∈ B` },
+          { key: `b`, text: `a ∉ B` },
+          { key: `c`, text: `a ∈ B` }
+        ],
+        correct: `c`,
+        explain: `Elements a ir viens no kopas B elementiem, tāpēc raksta a ∈ B.`
+      },
+      {
+        id: `q3`,
+        prompt: `3. Kura no dotajām kopām ir tukša kopa (∅)?`,
+        options: [
+          { key: `a`, text: `Ģimenes locekļu kopa` },
+          { key: `b`, text: `Nevienādības x < 0 pozitīvo atrisinājumu kopa` },
+          { key: `c`, text: `Skaitļa 3 dalāmo kopa` }
+        ],
+        correct: `b`,
+        explain: `Nevienādībai x < 0 nav neviena pozitīva atrisinājuma, tātad kopa nesatur elementus (∅).`
+      },
+      {
+        id: `q4`,
+        prompt: `4. Dota kopa A = {suns, stirna, vilks, lapsa, cauna}. Kura kopa IR kopas A apakškopa (B ⊂ A)?`,
+        options: [
+          { key: `a`, text: `B = {suns, stirna}` },
+          { key: `b`, text: `B = {suns, kaķis}` },
+          { key: `c`, text: `B = {vilks, lūsis}` }
+        ],
+        correct: `a`,
+        explain: `Gan suns, gan stirna pieder kopai A, tāpēc {suns, stirna} ⊂ A.`
+      },
+      {
+        id: `q5`,
+        prompt: `5. Kura skaitļu kopa atbilst īpašības pierakstam F = {y | y ir pāra skaitlis un 1 < y < 7}?`,
+        options: [
+          { key: `a`, text: `F = {2; 4; 6}` },
+          { key: `b`, text: `F = {1; 2; 4; 6}` },
+          { key: `c`, text: `F = {2; 3; 4; 5; 6}` }
+        ],
+        correct: `a`,
+        explain: `Starp 1 un 7 esošie pāra skaitļi ir tikai 2, 4 un 6.`
+      }
+    ];
+
+    let appState = {
+      builderItems: [...BUILDER_PRESETS.letters.items],
+      builderPreset: `letters`,
+      classifierAnswers: {},
+      vennInB: { a: true, b: true, c: true, k: false, m: false },
+      subsetB: [`suns`, `stirna`],
+      quizAnswers: {}
+    };
+
+    // =========================================================
+    // STATE PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore sandbox serialization errors silently
+        }
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.builderItems)) appState.builderItems = saved.builderItems;
+            if (typeof saved.builderPreset === `string`) appState.builderPreset = saved.builderPreset;
+            if (saved.classifierAnswers && typeof saved.classifierAnswers === `object`) {
+              appState.classifierAnswers = saved.classifierAnswers;
+            }
+            if (saved.vennInB && typeof saved.vennInB === `object`) {
+              appState.vennInB = saved.vennInB;
+            }
+            if (Array.isArray(saved.subsetB)) appState.subsetB = saved.subsetB;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+    }
+
+    // =========================================================
+    // INTERACTIVE 1: SET BUILDER & DEDUPLICATOR
+    // =========================================================
+    function renderBuilder(feedbackText, feedbackType) {
+      const chipsEl = document.getElementById(`builder-chips`);
+      const outEl = document.getElementById(`builder-output`);
+      const modeEl = document.getElementById(`builder-mode-label`);
+      const fbEl = document.getElementById(`builder-feedback`);
+      if (!chipsEl || !outEl || !modeEl || !fbEl) return;
+
+      chipsEl.innerHTML = ``;
+      appState.builderItems.forEach((item, idx) => {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `elem-chip selected`;
+        btn.setAttribute(`aria-label`, `Noņemt elementu ${item}`);
+        btn.innerHTML = `<span>${escapeHtml(item)}</span><span aria-hidden="true">×</span>`;
+        btn.onclick = function () {
+          removeBuilderItem(idx);
+        };
+        chipsEl.appendChild(btn);
+      });
+
+      if (appState.builderItems.length === 0) {
+        outEl.textContent = `K = ∅ (tukša kopa)`;
+      } else {
+        outEl.textContent = `K = {${appState.builderItems.join(`; `)}}`;
+      }
+
+      const presetMeta = BUILDER_PRESETS[appState.builderPreset];
+      modeEl.textContent = presetMeta ? presetMeta.label : `Brīvs uzskaitījuma pieraksts`;
+
+      fbEl.className = `status-note`;
+      if (feedbackType === `warn`) fbEl.classList.add(`is-warning`);
+      if (feedbackType === `ok`) fbEl.classList.add(`is-ok`);
+      if (feedbackText) {
+        fbEl.textContent = feedbackText;
+      } else if (appState.builderItems.length === 0) {
+        fbEl.textContent = `Šobrīd kopā K nav neviena elementa — tā ir tukša kopa ∅.`;
+      } else {
+        fbEl.textContent = `Kopā K ir ${appState.builderItems.length} unikāli elementi.`;
+      }
+    }
+
+    function loadBuilderPreset(key) {
+      const preset = BUILDER_PRESETS[key];
+      if (!preset) return;
+      appState.builderPreset = key;
+      appState.builderItems = [...preset.items];
+
+      const btnIds = [`letters`, `primes`, `animals`];
+      btnIds.forEach((k) => {
+        const b = document.getElementById(`preset-${k}`);
+        if (b) b.classList.toggle(`is-active`, k === key);
+      });
+
+      renderBuilder(preset.note, `ok`);
+      saveAppState();
+    }
+
+    function addBuilderElement() {
+      const input = document.getElementById(`builder-input`);
+      if (!input) return;
+      const raw = input.value.trim();
+      if (!raw) {
+        renderBuilder(`Ieraksti vismaz vienu simbolu vai vārdu, ko pievienot kopai.`, `warn`);
+        return;
+      }
+      const norm = raw.toLowerCase();
+      const exists = appState.builderItems.some((item) => item.toLowerCase() === norm);
+      if (exists) {
+        renderBuilder(`Elements «${raw}» jau ir kopā K! Kopā elementi neatkārtojas.`, `warn`);
+        input.value = ``;
+        return;
+      }
+      appState.builderPreset = `custom`;
+      [`letters`, `primes`, `animals`].forEach((k) => {
+        const b = document.getElementById(`preset-${k}`);
+        if (b) b.classList.remove(`is-active`);
+      });
+      appState.builderItems.push(raw);
+      input.value = ``;
+      renderBuilder(`Elements «${raw}» pievienots kopai K.`, `ok`);
+      saveAppState();
+    }
+
+    function handleBuilderKey(evt) {
+      if (evt.key === `Enter`) {
+        evt.preventDefault();
+        addBuilderElement();
+      }
+    }
+
+    function removeBuilderItem(index) {
+      const removed = appState.builderItems[index];
+      appState.builderItems.splice(index, 1);
+      appState.builderPreset = `custom`;
+      renderBuilder(`Elements «${removed}» izņemts no kopas K.`, ``);
+      saveAppState();
+    }
+
+    function clearBuilder() {
+      appState.builderItems = [];
+      appState.builderPreset = `custom`;
+      [`letters`, `primes`, `animals`].forEach((k) => {
+        const b = document.getElementById(`preset-${k}`);
+        if (b) b.classList.remove(`is-active`);
+      });
+      renderBuilder(`Kopa notīrīta — iegūta tukša kopa ∅.`, ``);
+      saveAppState();
+    }
+
+    // =========================================================
+    // INTERACTIVE 2: CLASSIFIER (GALĪGA / BEZGALĪGA / TUKŠA)
+    // =========================================================
+    function renderClassifier() {
+      const grid = document.getElementById(`classifier-grid`);
+      const scoreEl = document.getElementById(`classifier-score`);
+      if (!grid || !scoreEl) return;
+
+      grid.innerHTML = ``;
+      let correctCount = 0;
+
+      CLASSIFIER_ITEMS.forEach((item) => {
+        const picked = appState.classifierAnswers[item.id];
+        const isAnswered = Boolean(picked);
+        const isCorrect = picked === item.answer;
+        if (isCorrect) correctCount += 1;
+
+        const card = document.createElement(`article`);
+        card.className = `class-card`;
+        if (isAnswered) {
+          card.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+        }
+
+        const titleEl = document.createElement(`h3`);
+        titleEl.textContent = item.title;
+
+        const row = document.createElement(`div`);
+        row.className = `class-choice-row`;
+
+        const choices = [
+          { key: `galiga`, label: `Galīga` },
+          { key: `bezgaliga`, label: `Bezgalīga` },
+          { key: `tuksa`, label: `Tukša (∅)` }
+        ];
+
+        choices.forEach((ch) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `choice-pill`;
+          btn.textContent = ch.label;
+          if (picked === ch.key) {
+            btn.classList.add(isCorrect ? `picked-correct` : `picked-wrong`);
+          }
+          btn.onclick = function () {
+            pickClassification(item.id, ch.key);
+          };
+          row.appendChild(btn);
+        });
+
+        const fb = document.createElement(`p`);
+        fb.className = `status-note`;
+        if (isAnswered) {
+          fb.classList.add(isCorrect ? `is-ok` : `is-err`);
+          fb.textContent = (isCorrect ? `Pareizi! ` : `Pamēģini vēlreiz: `) + item.explain;
+        } else {
+          fb.textContent = `Izvēlies vienu no trim kopu veidiem.`;
+        }
+
+        card.appendChild(titleEl);
+        card.appendChild(row);
+        card.appendChild(fb);
+        grid.appendChild(card);
+      });
+
+      scoreEl.textContent = `Atbildēts pareizi: ${correctCount} / ${CLASSIFIER_ITEMS.length}`;
+    }
+
+    function pickClassification(itemId, choiceKey) {
+      appState.classifierAnswers[itemId] = choiceKey;
+      renderClassifier();
+      saveAppState();
+    }
+
+    function resetClassifier() {
+      appState.classifierAnswers = {};
+      renderClassifier();
+      saveAppState();
+    }
+
+    // =========================================================
+    // INTERACTIVE 3: VENN MEMBERSHIP (∈ / ∉)
+    // =========================================================
+    function renderVennMembership() {
+      const nodesGroup = document.getElementById(`venn-membership-nodes`);
+      const setStrEl = document.getElementById(`venn-set-string`);
+      const summaryEl = document.getElementById(`venn-membership-summary`);
+      if (!nodesGroup || !setStrEl || !summaryEl) return;
+
+      nodesGroup.innerHTML = ``;
+      const inMembers = [];
+      const outMembers = [];
+
+      VENN_INITIAL.forEach((node) => {
+        const inside = Boolean(appState.vennInB[node.id]);
+        if (inside) {
+          inMembers.push(node.label);
+        } else {
+          outMembers.push(node.label);
+        }
+
+        const cx = inside ? node.inX : node.outX;
+        const cy = inside ? node.inY : node.outY;
+
+        const g = document.createElementNS(`http://www.w3.org/2000/svg`, `g`);
+        g.setAttribute(`class`, `venn-node`);
+        g.setAttribute(`tabindex`, `0`);
+        g.setAttribute(`role`, `button`);
+        g.setAttribute(`aria-label`, `Elements ${node.label}: ${inside ? `pieder kopai B` : `nepieder kopai B`}. Spied, lai pārvietotu.`);
+
+        const circle = document.createElementNS(`http://www.w3.org/2000/svg`, `circle`);
+        circle.setAttribute(`cx`, String(cx));
+        circle.setAttribute(`cy`, String(cy));
+        circle.setAttribute(`r`, `24`);
+        circle.setAttribute(`fill`, inside ? `var(--primary)` : `var(--surface-container)`);
+        circle.setAttribute(`stroke`, `var(--outline)`);
+        circle.setAttribute(`stroke-width`, `2.5`);
+
+        const text = document.createElementNS(`http://www.w3.org/2000/svg`, `text`);
+        text.setAttribute(`x`, String(cx));
+        text.setAttribute(`y`, String(cy + 6));
+        text.setAttribute(`text-anchor`, `middle`);
+        text.setAttribute(`font-family`, `Space Mono, monospace`);
+        text.setAttribute(`font-size`, `17`);
+        text.setAttribute(`font-weight`, `700`);
+        text.setAttribute(`fill`, inside ? `var(--on-primary)` : `var(--on-surface)`);
+        text.textContent = node.label;
+
+        g.appendChild(circle);
+        g.appendChild(text);
+
+        const toggleFn = function () {
+          appState.vennInB[node.id] = !inside;
+          renderVennMembership();
+          saveAppState();
+        };
+        g.onclick = toggleFn;
+        g.onkeydown = function (evt) {
+          if (evt.key === `Enter` || evt.key === ` `) {
+            evt.preventDefault();
+            toggleFn();
+          }
+        };
+
+        nodesGroup.appendChild(g);
+      });
+
+      setStrEl.textContent = inMembers.length === 0
+        ? `B = ∅`
+        : `B = {${inMembers.join(`; `)}}`;
+
+      const inText = inMembers.map((m) => `${m} ∈ B`).join(`, `);
+      const outText = outMembers.map((m) => `${m} ∉ B`).join(`, `);
+      const parts = [];
+      if (inText) parts.push(`Pieder: ${inText}`);
+      if (outText) parts.push(`Nepieder: ${outText}`);
+      summaryEl.textContent = parts.join(`  |  `);
+    }
+
+    function resetVennMembership() {
+      appState.vennInB = { a: true, b: true, c: true, k: false, m: false };
+      renderVennMembership();
+      saveAppState();
+    }
+
+    // =========================================================
+    // INTERACTIVE 4: SUBSET TESTER (B ⊂ A)
+    // =========================================================
+    function renderSubsetLab() {
+      const ctrlEl = document.getElementById(`subset-controls`);
+      const nodesGroup = document.getElementById(`subset-nodes`);
+      const bEllipse = document.getElementById(`subset-b-ellipse`);
+      const bLabel = document.getElementById(`subset-b-label`);
+      const verdictEl = document.getElementById(`subset-verdict`);
+      const reasonEl = document.getElementById(`subset-reason`);
+      if (!ctrlEl || !nodesGroup || !bEllipse || !bLabel || !verdictEl || !reasonEl) return;
+
+      ctrlEl.innerHTML = ``;
+      SUBSET_CANDIDATES.forEach((cand) => {
+        const selected = appState.subsetB.includes(cand.id);
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `elem-chip${selected ? ` selected` : ``}`;
+        btn.textContent = cand.inA ? cand.label : `${cand.label} (nav kopā A)`;
+        btn.setAttribute(`aria-pressed`, selected ? `true` : `false`);
+        btn.onclick = function () {
+          toggleSubsetCandidate(cand.id);
+        };
+        ctrlEl.appendChild(btn);
+      });
+
+      const selectedCands = SUBSET_CANDIDATES.filter((c) => appState.subsetB.includes(c.id));
+      const outsiders = selectedCands.filter((c) => !c.inA);
+      const isSubset = outsiders.length === 0;
+
+      if (selectedCands.length === 0) {
+        bEllipse.setAttribute(`visibility`, `hidden`);
+        bLabel.setAttribute(`visibility`, `hidden`);
+      } else {
+        bEllipse.setAttribute(`visibility`, `visible`);
+        bLabel.setAttribute(`visibility`, `visible`);
+        if (isSubset) {
+          bEllipse.setAttribute(`cx`, `165`);
+          bEllipse.setAttribute(`cy`, `146`);
+          bEllipse.setAttribute(`rx`, `112`);
+          bEllipse.setAttribute(`ry`, `78`);
+          bLabel.setAttribute(`x`, `74`);
+          bLabel.setAttribute(`y`, `96`);
+        } else {
+          // Stretch B outside A to show non-subset overlap
+          bEllipse.setAttribute(`cx`, `305`);
+          bEllipse.setAttribute(`cy`, `146`);
+          bEllipse.setAttribute(`rx`, `182`);
+          bEllipse.setAttribute(`ry`, `86`);
+          bLabel.setAttribute(`x`, `446`);
+          bLabel.setAttribute(`y`, `86`);
+        }
+      }
+
+      nodesGroup.innerHTML = ``;
+      SUBSET_CANDIDATES.forEach((cand) => {
+        const inB = appState.subsetB.includes(cand.id);
+        const g = document.createElementNS(`http://www.w3.org/2000/svg`, `g`);
+
+        const pill = document.createElementNS(`http://www.w3.org/2000/svg`, `rect`);
+        pill.setAttribute(`x`, String(cand.ax - 38));
+        pill.setAttribute(`y`, String(cand.ay - 15));
+        pill.setAttribute(`width`, `76`);
+        pill.setAttribute(`height`, `30`);
+        pill.setAttribute(`rx`, `15`);
+        pill.setAttribute(`fill`, inB ? `var(--tertiary)` : `var(--surface-container-low)`);
+        pill.setAttribute(`stroke`, `var(--outline)`);
+        pill.setAttribute(`stroke-width`, `2`);
+
+        const txt = document.createElementNS(`http://www.w3.org/2000/svg`, `text`);
+        txt.setAttribute(`x`, String(cand.ax));
+        txt.setAttribute(`y`, String(cand.ay + 5));
+        txt.setAttribute(`text-anchor`, `middle`);
+        txt.setAttribute(`font-family`, `Space Mono, monospace`);
+        txt.setAttribute(`font-size`, `12`);
+        txt.setAttribute(`font-weight`, `700`);
+        txt.setAttribute(`fill`, inB ? `var(--on-primary)` : `var(--on-surface)`);
+        txt.textContent = cand.label;
+
+        g.appendChild(pill);
+        g.appendChild(txt);
+        nodesGroup.appendChild(g);
+      });
+
+      const listB = selectedCands.map((c) => c.label).join(`, `);
+      if (selectedCands.length === 0) {
+        verdictEl.textContent = `B = ∅  |  Tukša kopa`;
+        reasonEl.className = `status-note is-ok`;
+        reasonEl.textContent = `Tukša kopa ir apakškopa jebkurai kopai (∅ ⊂ A), jo tajā nav neviena elementa, kas neietilptu A.`;
+      } else if (isSubset) {
+        verdictEl.textContent = `B ⊂ A — B ir kopas A apakškopa`;
+        reasonEl.className = `status-note is-ok`;
+        reasonEl.textContent = `Katrs kopas B = {${listB}} elements pieder arī kopai A.`;
+      } else {
+        const badNames = outsiders.map((o) => o.label).join(`, `);
+        verdictEl.textContent = `B ⊄ A — B NAV kopas A apakškopa`;
+        reasonEl.className = `status-note is-err`;
+        reasonEl.textContent = `Pretpiemērs: ${badNames} ∈ B, bet ${badNames} ∉ A — tātad ne visi B elementi atrodas kopā A.`;
+      }
+    }
+
+    function toggleSubsetCandidate(id) {
+      const idx = appState.subsetB.indexOf(id);
+      if (idx >= 0) {
+        appState.subsetB.splice(idx, 1);
+      } else {
+        appState.subsetB.push(id);
+      }
+      renderSubsetLab();
+      saveAppState();
+    }
+
+    // =========================================================
+    // INTERACTIVE 5: MASTERY QUIZ
+    // =========================================================
+    function renderQuiz() {
+      const listEl = document.getElementById(`quiz-list`);
+      const progEl = document.getElementById(`quiz-progress`);
+      if (!listEl || !progEl) return;
+
+      listEl.innerHTML = ``;
+      let correctCount = 0;
+
+      QUIZ_QUESTIONS.forEach((q) => {
+        const picked = appState.quizAnswers[q.id];
+        const isAnswered = Boolean(picked);
+        const isCorrect = picked === q.correct;
+        if (isCorrect) correctCount += 1;
+
+        const card = document.createElement(`article`);
+        card.className = `quiz-card`;
+
+        const promptEl = document.createElement(`h3`);
+        promptEl.textContent = q.prompt;
+
+        const optsRow = document.createElement(`div`);
+        optsRow.className = `quiz-options`;
+
+        q.options.forEach((opt) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-opt`;
+          btn.textContent = opt.text;
+          if (picked === opt.key) {
+            btn.classList.add(isCorrect ? `is-selected-correct` : `is-selected-wrong`);
+          }
+          btn.onclick = function () {
+            answerQuiz(q.id, opt.key);
+          };
+          optsRow.appendChild(btn);
+        });
+
+        const fb = document.createElement(`p`);
+        fb.className = `status-note`;
+        if (isAnswered) {
+          fb.classList.add(isCorrect ? `is-ok` : `is-err`);
+          fb.textContent = (isCorrect ? `Pareizi! ` : `Nav precīzi. `) + q.explain;
+        } else {
+          fb.textContent = `Izvēlies vienu atbildi.`;
+        }
+
+        card.appendChild(promptEl);
+        card.appendChild(optsRow);
+        card.appendChild(fb);
+        listEl.appendChild(card);
+      });
+
+      progEl.textContent = `Pašpārbaude · ${correctCount} / ${QUIZ_QUESTIONS.length} atbildēti pareizi`;
+    }
+
+    function answerQuiz(qId, optKey) {
+      appState.quizAnswers[qId] = optKey;
+      const resetBtn = document.getElementById(`quiz-reset-btn`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `Notīrīt atbildes`;
+      }
+      renderQuiz();
+      saveAppState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Spied vēlreiz, lai notīrītu`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Notīrīt atbildes`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveAppState();
+    }
+
+    // =========================================================
+    // UTILITIES & SCROLL REVEAL
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach((el) => el.classList.add(`is-visible`));
+        return;
+      }
+      const io = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      els.forEach((el) => io.observe(el));
+    }
+
+    // =========================================================
+    // INIT
+    // =========================================================
+    async function initApp() {
+      await loadAppState();
+
+      // Sync preset highlight
+      [`letters`, `primes`, `animals`].forEach((k) => {
+        const b = document.getElementById(`preset-${k}`);
+        if (b) b.classList.toggle(`is-active`, appState.builderPreset === k);
+      });
+
+      renderBuilder();
+      renderClassifier();
+      renderVennMembership();
+      renderSubsetLab();
+      renderQuiz();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
